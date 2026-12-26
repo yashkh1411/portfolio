@@ -1,9 +1,1 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "git": {
-    "deploymentEnabled": {
-      "cinematic-recruiter-draft": false,
-      "cinematic-motion-v2": false
-    }
-  }
-}
+{"$schema":"https://openapi.vercel.sh/vercel.json","git":{"deploymentEnabled":{"cinematic-recruiter-draft":false,"cinematic-motion-v2":false,"premium-studio-reset":false}}}
