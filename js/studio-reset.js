@@ -9,10 +9,11 @@
     const op=opening.getBoundingClientRect(), target=clamp(-op.top/Math.max(1,opening.offsetHeight-innerHeight));
     progress=mix(progress,target,.16);const p=smooth(progress);
     opening.style.setProperty('--hero-x',mix(mobile?0:16,0,p)+'vw');
-    opening.style.setProperty('--hero-y',mix(mobile?-5:7,-1,p)+'vh');
-    opening.style.setProperty('--hero-rx',mix(mobile?3:8,0,p)+'deg');
-    opening.style.setProperty('--hero-ry',mix(mobile?0:-10,0,p)+'deg');
-    opening.style.setProperty('--hero-s',String(mix(1,mobile?1.06:1.26,p)));
+    opening.style.setProperty('--hero-y',mix(mobile?-6:-2,0,p)+'vh');
+    opening.style.setProperty('--hero-rx',mix(mobile?3:2,0,p)+'deg');
+    opening.style.setProperty('--hero-ry',mix(mobile?0:-3,0,p)+'deg');
+    opening.style.setProperty('--hero-s',String(mix(1,mobile?1.08:2.0,p)));
+    opening.style.setProperty('--architecture-scale',String(mix(1,1.7,p)));opening.style.setProperty('--architecture-o',String(1-smooth(clamp((progress-.25)/.65))));opening.style.setProperty('--portal-veil',String(smooth(clamp((progress-.48)/.52))));
     opening.style.setProperty('--name-y',mix(0,-100,p)+'px');
     opening.style.setProperty('--name-o',String(1-smooth(clamp((progress-.18)/.6))));
     opening.style.setProperty('--copy-o',String(1-smooth(clamp((progress-.12)/.54))));
@@ -22,13 +23,13 @@
       const rect=el.getBoundingClientRect();if(rect.bottom<-250||rect.top>innerHeight+250)continue;
       const next=readProgress(el), prev=states.get(el)??next, v=mix(prev,next,.18);states.set(el,v);
       const center=Math.sin(v*Math.PI);el.style.setProperty('--p',v.toFixed(3));
-      el.style.setProperty('--lift',mix(20,-10,v)+'px');
-      el.style.setProperty('--tilt',mix(6,-3,smooth(v))+'deg');
+      el.style.setProperty('--lift',mix(55,-30,v)+'px');
+      el.style.setProperty('--tilt',mix(8,-4,smooth(v))+'deg');
       el.style.setProperty('--scale',String(mix(.96,1.02,center)));
       if(el.dataset.camera==='rental'){
         el.style.setProperty('--route',String(850*(1-smooth(clamp(v*1.8)))));
         if(innerWidth>560){
-          const spread=smooth(clamp((v-.08)/.55)), lift=20*Math.sin(v*Math.PI);
+          const spread=smooth(clamp((v-.05)/.47)), lift=35*Math.sin(v*Math.PI);
           el.querySelector('.phone-left').style.transform='translateY('+(48-lift)+'px) translateX('+mix(58,0,spread)+'px) rotateZ('+mix(-2,-8,spread)+'deg) rotateY('+mix(5,15,spread)+'deg) scale(.91)';
           el.querySelector('.phone-center').style.transform='translateY('+(-8-lift)+'px) scale('+mix(.96,1.1,spread)+')';
           el.querySelector('.phone-right').style.transform='translateY('+(48-lift)+'px) translateX('+mix(-58,0,spread)+'px) rotateZ('+mix(2,8,spread)+'deg) rotateY('+mix(-5,-15,spread)+'deg) scale(.91)';
