@@ -13,9 +13,9 @@ const smooth = (a, b, n) => { const t = clamp((n - a) / (b - a)); return t * t *
 
 function template() {
   const wave = Array.from({ length: 29 }, (_, i) => `<i style="height:${8 + Math.sin(i * 0.61) ** 2 * 36}px;animation-delay:${i * 51}ms"></i>`).join('');
-  const pins = places.map((p, i) => `<button type="button" class="rm-place-pin" data-i="${i}" aria-label="Select ${p.name}"><span>0${i + 1}</span><b>${p.name}</b><i>↗</i></button>`).join('');
-  const list = places.map((p, i) => `<li><button type="button" data-i="${i}"><span>0${i + 1}</span><strong>${p.name}</strong><small>${p.time}</small><i>↗</i></button></li>`).join('');
-  const nav = beats.map((b, i) => `<button type="button" data-jump="${i}"><span>0${i + 1}</span>${b.name}</button>`).join('');
+  const pins = places.map((p, i) => `<button type="button" class="rm-place-pin" data-i="${i}" aria-label="Select ${p.name}"><b>${p.name}</b><i>↗</i></button>`).join('');
+  const list = places.map((p, i) => `<li><button type="button" data-i="${i}"><strong>${p.name}</strong><small>${p.time}</small><i>↗</i></button></li>`).join('');
+  const nav = beats.map((b, i) => `<button type="button" data-jump="${i}">${b.name}</button>`).join('');
   return `<div class="rm-pin">
   <div class="rm-world" id="rm-places">
     <div class="rm-map-fallback" aria-hidden="true"><img src="assets/img/steady-original-map.webp" alt="" /></div>
@@ -28,18 +28,18 @@ function template() {
     <div class="rm-photo-shade" aria-hidden="true"></div><div class="rm-landmark-reticle" aria-hidden="true"><i></i><span>INDIA GATE / THE STARTING POINT</span></div>
     <div class="rm-photo-credit"><a href="https://commons.wikimedia.org/wiki/File:India_Gate_.jpg" target="_blank" rel="noreferrer">India Gate · Thebrowniris</a><span> / </span><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a><small>Resized · WebP</small></div>
   </div>
-  <header class="rm-chapter-meta"><span>06 / STEADYNEST</span><span>One city. A little more understanding.</span></header>
+  <header class="rm-chapter-meta"><span>STEADYNEST</span><span>One city. A little more understanding.</span></header>
   <div class="rm-opening"><p class="rm-eyebrow">New Delhi / 28.61° N · 77.21° E</p><h2 id="rm-title">Find<br />your <em>way.</em></h2><p>A place becomes a phrase.<br />A phrase becomes a plan.</p><span class="rm-scroll-note">Scroll to discover the connection ↓</span></div>
   <div class="rm-words" id="rm-words" aria-label="Example Hindi to English phrase: संग्रहालय कहाँ है? Where is the museum?">
-    <p class="rm-eyebrow">01 / Find the words</p>
+    <p class="rm-eyebrow">Find the words</p>
     <div class="rm-wave" aria-hidden="true">${wave}</div>
     <div class="rm-language-stack"><h3 class="rm-hindi" lang="hi">संग्रहालय<br />कहाँ है?</h3><h3 class="rm-english">Where is<br />the <em class="rm-word-origin">museum?</em></h3></div>
     <div class="rm-translation-meta"><span>हिन्दी</span><i>↔</i><span>English</span><b>Example translation</b></div>
   </div>
   <canvas class="rm-phrase-particles" aria-hidden="true"></canvas>
-  <div class="rm-camera-copy" aria-hidden="true"><span class="rm-eyebrow">02 / Make the connection</span><p>Every stop.<br /><em>Part of the story.</em></p><span>India Gate → National Museum → Lodhi Gardens</span></div>
+  <div class="rm-camera-copy" aria-hidden="true"><span class="rm-eyebrow">Make the connection</span><p>Every stop.<br /><em>Part of the story.</em></p><span>India Gate → National Museum → Lodhi Gardens</span></div>
   <div class="rm-itinerary" id="rm-itinerary">
-    <p class="rm-eyebrow">03 / A day, connected</p><h3>A little<br /><em>less lost.</em></h3>
+    <p class="rm-eyebrow">A day, connected</p><h3>A little<br /><em>less lost.</em></h3>
     <ol>${list}</ol>
     <div class="rm-place-detail" aria-live="polite"><span data-cat></span><p data-desc></p><small data-coord></small></div>
   </div>

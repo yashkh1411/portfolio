@@ -25,14 +25,14 @@ export async function initHero({reduced=false}={}) {
  const shot=new Image();shot.src='assets/proof/14-retry-final-composer.png';
  await Promise.allSettled([document.fonts.ready,shot.decode()]);
  ctx.fillStyle='#f7f6f1';ctx.fillRect(0,0,960,1280);
- ctx.fillStyle='#191817';ctx.font='500 27px "Geist Mono"';ctx.fillText('PROMPTFORGE',66,92);ctx.fillStyle='#bf3e22';ctx.font='400 25px "Geist Mono"';ctx.fillText('PROOF / 01',672,92);
+ ctx.fillStyle='#191817';ctx.font='500 27px "Geist Mono"';ctx.fillText('PROMPTFORGE',66,92);ctx.fillStyle='#bf3e22';ctx.font='400 25px "Geist Mono"';ctx.fillText('LOCAL CAPTURE',672,92);
  ctx.strokeStyle='#19181733';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(66,126);ctx.lineTo(894,126);ctx.stroke();
  ctx.fillStyle='#191817';ctx.font='500 186px "Host Grotesk"';ctx.fillText('52',56,340);ctx.fillStyle='#bf3e22';ctx.font='italic 114px "Instrument Serif"';ctx.fillText('to',355,330);ctx.fillStyle='#191817';ctx.font='500 186px "Host Grotesk"';ctx.fillText('64',544,340);
  ctx.font='400 34px "Host Grotesk"';ctx.fillText('A sharper prompt. The choice stays yours.',66,410);
  ctx.fillStyle='#191817';ctx.fillRect(66,480,828,425);
  if(shot.naturalWidth){ctx.drawImage(shot,0,240,shot.naturalWidth,500,66,480,828,425)}
  ctx.fillStyle='#696862';ctx.font='400 23px "Geist Mono"';ctx.fillText('REAL CAPTURE / LOCAL TEST PAGE',66,950);
- ctx.fillStyle='#191817';ctx.font='500 73px "Host Grotesk"';ctx.fillText('473 / 475',66,1084);ctx.font='400 29px "Host Grotesk"';ctx.fillText('tests passing on the last recorded run',66,1134);
+ ctx.fillStyle='#191817';ctx.font='500 73px "Host Grotesk"';ctx.fillText('Opt-in rewrite',66,1084);ctx.font='400 29px "Host Grotesk"';ctx.fillText('A local test; the user remains in control.',66,1134);
  ctx.fillStyle='#696862';ctx.font='400 22px "Geist Mono"';ctx.fillText('10 NOV 2026',66,1210);ctx.fillStyle='#bf3e22';ctx.fillText('YOU PRESS SEND.',645,1210);texture.needsUpdate=true;
  // Offset ivory leaf gives the proof a physical edge, without a decorative card carousel.
  const leaf=new THREE.Mesh(new RoundedBoxGeometry(2.95,3.95,.13,3,.07),ivory);leaf.position.set(.22,.15,-.16);leaf.rotation.z=-.045;body.add(leaf);

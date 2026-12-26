@@ -9,7 +9,7 @@ export function createChapterEntrance(lenis,reduced){
   if(reduced||!entries[id]){jump();focus();return}
   busy=true;lenis?.stop();
   const [name,proof,why,img]=entries[id];const overlay=document.createElement('div');overlay.className='zoom-portal';overlay.setAttribute('aria-hidden','true');
-  const frame=document.createElement('div');frame.className='zoom-portal__frame';const small=document.createElement('small');small.textContent=name+' / Enter the build';const strong=document.createElement('strong');strong.textContent=proof;const p=document.createElement('p');p.textContent=why;frame.append(small,strong);if(img){const image=new Image();image.src=img;image.alt='';frame.append(image)}frame.append(p);
+  const frame=document.createElement('div');frame.className='zoom-portal__frame';const small=document.createElement('small');small.textContent=name;const strong=document.createElement('strong');strong.textContent=proof;const p=document.createElement('p');p.textContent=why;frame.append(small,strong);if(img){const image=new Image();image.src=img;image.alt='';frame.append(image)}frame.append(p);
   const aperture=document.createElement('i');aperture.className='zoom-portal__aperture';
   const left=document.createElement('i');left.className='zoom-portal__leaf zoom-portal__leaf--left';
   const right=document.createElement('i');right.className='zoom-portal__leaf zoom-portal__leaf--right';
@@ -29,8 +29,8 @@ export function createChapterEntrance(lenis,reduced){
  return{enter};
 }
 export function initChapterLinks(){
- const items=[['promptforge','do','Next: DO','An assistant that waits for your yes.'],['do','finpulse','Next: FinPulse X','Make the numbers make sense.'],['finpulse','roam','Next: SteadyNest','Turn a city into a connected day.']];
- for(const [from,to,label,description] of items){const a=document.createElement('a');a.className='project-next';a.href='#'+to;a.dataset.door=to;a.innerHTML=`<span><small>${label}</small><strong>${description}</strong></span><span>Enter chapter</span>`;document.getElementById(from).after(a)}
+ const items=[['promptforge','do','DO','An assistant that waits for your yes.'],['do','finpulse','FinPulse X','Make the numbers make sense.'],['finpulse','roam','SteadyNest','Turn a city into a connected day.']];
+ for(const [from,to,label,description] of items){const a=document.createElement('a');a.className='project-next';a.href='#'+to;a.dataset.door=to;a.innerHTML=`<span><small>${label}</small><strong>${description}</strong></span><span>Explore</span>`;document.getElementById(from).after(a)}
  const nav=document.querySelector('.nav');
  const update=()=>{const y=scrollY+90;const dark=['finpulse','contact'].some(id=>{const e=document.getElementById(id),t=e.getBoundingClientRect().top+scrollY;return y>=t&&y<t+e.offsetHeight});nav.classList.toggle('is-dark',dark)};
  addEventListener('scroll',update,{passive:true});update();

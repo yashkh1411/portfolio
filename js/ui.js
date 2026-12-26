@@ -1,4 +1,4 @@
-import { createChapterEntrance } from './transitions.js?v=14';
+import { createChapterEntrance } from './transitions.js?v=15';
 // Page behaviour: loader, reveals, nav, HUD and the four project demos.
 // Everything here works without WebGL; the stage is an optional listener.
 

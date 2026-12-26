@@ -39,7 +39,7 @@ const DEFS = [
     text(ctx, 'prompt score after Improve', 36, 250, `400 27px ${SANS}`, '#cbc9c7');
     arc(ctx, 548, 140, 54, 1, 'rgba(233,231,229,.15)', 9); arc(ctx, 548, 140, 54, 0.64, '#ec5d3c', 9);
     ctx.fillStyle = 'rgba(233,231,229,.15)'; ctx.fillRect(36, 300, CW - 72, 2);
-    text(ctx, '● 473 / 475 TESTS PASSING · 10 NOV 2026', 36, 360, `500 20px ${MONO}`, '#b6b4b2');
+    text(ctx, 'LOCAL TEST CAPTURE · 10 NOV 2026', 36, 360, `500 20px ${MONO}`, '#b6b4b2');
   } },
   { target: 'promptforge', draw: (ctx) => {
     fill(ctx, '#161412');

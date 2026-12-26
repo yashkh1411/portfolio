@@ -24,11 +24,11 @@ function template() {
   const table = week.map((d, i) => `<tr data-i="${i}"><th scope="row">${d.day}</th><td>${money(d.amount)}</td><td>${money(running[i])}</td></tr>`).join('');
   return `<div class="fp-sticky">
   <div class="fp-ambient" aria-hidden="true"></div>
-  <header class="fp-mast"><span>05 / FINPULSE X</span><span>PRODUCT ENGINEERING<br />AN INTERACTIVE EXPLORATION</span></header>
+  <header class="fp-mast"><span>FINPULSE X</span><span>PRODUCT ENGINEERING<br />AN INTERACTIVE EXPLORATION</span></header>
   <div class="fp-stage">
     <div class="fp-step-heading fp-step-intro" id="fin-number"><p>A little clarity goes a long way.</p><h2 id="fp-title">What did<br /><em>this week cost?</em></h2></div>
-    <div class="fp-step-heading fp-step-chart"><p>01 / THE SAME NUMBER, UNFOLDED</p><h3>The shape<br /><em>of your week.</em></h3></div>
-    <div class="fp-step-heading fp-step-system"><p>02 / THE THINKING BENEATH IT</p><h3>One source.<br /><em>Every view.</em></h3></div>
+    <div class="fp-step-heading fp-step-chart"><p>THE SAME NUMBER, UNFOLDED</p><h3>The shape<br /><em>of your week.</em></h3></div>
+    <div class="fp-step-heading fp-step-system"><p>THE THINKING BENEATH IT</p><h3>One source.<br /><em>Every view.</em></h3></div>
     <div class="fp-number" role="img" aria-label="${money(total)} in illustrative weekly spending">${glyphs}</div>
     <p class="fp-intro-note"><span>${money(total)}</span> isn’t the whole story.<br />Scroll to see what it’s made of. <i>↓</i></p>
     <div class="fp-view-controls">
@@ -36,14 +36,14 @@ function template() {
       <label class="fp-day-select"><span>Inspect</span><select aria-label="Inspect a sample day">${options}</select></label>
     </div>
     <div class="fp-chart-shell" id="fin-chart" aria-label="Interactive weekly spending chart">
-      <span class="fp-chart-cap">03 / THE VIEW — SAME CHART</span>
+      <span class="fp-chart-cap">THE VIEW — SAME CHART</span>
       <div class="fp-axis" aria-hidden="true"><span data-axis="0"></span><span data-axis="1"></span><span>0</span></div>
       <div class="fp-bars">${bars}</div>
     </div>
     <div class="fp-diagram" id="fin-flow">
       <svg class="fp-live-flow" aria-hidden="true"></svg>
-      <div class="fp-node fp-source-node"><span class="fp-node-label">01 / INPUT</span><strong>Ledger entries</strong><span class="fp-code">[day, amount]</span><small>7 entries · illustrative data</small></div>
-      <div class="fp-node fp-transform-node"><span class="fp-node-label">02 / TRANSFORM</span><strong data-transform-title>Sum &amp; select</strong><span class="fp-code" data-transform-code>sum(entries.amount)</span><small>No duplicated totals</small></div>
+      <div class="fp-node fp-source-node"><span class="fp-node-label">INPUT</span><strong>Ledger entries</strong><span class="fp-code">[day, amount]</span><small>7 entries · illustrative data</small></div>
+      <div class="fp-node fp-transform-node"><span class="fp-node-label">TRANSFORM</span><strong data-transform-title>Sum &amp; select</strong><span class="fp-code" data-transform-code>sum(entries.amount)</span><small>No duplicated totals</small></div>
       <div class="fp-node fp-state-node"><span class="fp-node-label">THE SHARED STATE</span><strong>The week, as data.</strong><div class="fp-data-rows" role="group" aria-label="Select an entry in the shared dataset">${rows}</div></div>
       <div class="fp-node fp-total-node"><span class="fp-node-label">ONE SOURCE · RECONCILED</span><strong>${money(total)}</strong><small>${week.map((d) => d.amount.toLocaleString('en-IN')).join(' + ')} = ${total.toLocaleString('en-IN')}</small><button type="button" class="fp-mobile-ledger" data-open-ledger>Open ledger ↗</button></div>
       <button type="button" class="fp-node fp-table-node" data-open-ledger><span class="fp-node-label">ANOTHER WAY TO READ IT</span><strong>Readable ledger <i>↗</i></strong></button>
@@ -51,7 +51,7 @@ function template() {
   </div>
   <div class="fp-readout"><div><span class="fp-node-label" data-readout-label></span><strong data-readout-value></strong></div><p><span data-readout-text></span><br /><span>Select a bar. See the same data differently.</span></p><button type="button" data-open-ledger>Inspect the ledger <span>↗</span></button></div>
   <div class="fp-proof-strip"><article><span>THE QUESTION</span><p>What did this week cost?</p></article><article><span>THE BUILD</span><p>One dataset. Three reading modes.</p></article><article><span>THE PROOF</span><p data-proof></p></article><article><span>THE PRINCIPLE</span><p>Every view should reconcile.</p></article></div>
-  <footer class="fp-footer"><nav aria-label="FinPulse story chapters">${beatNames.map((n, i) => `<button type="button" data-jump="${i}"><span>0${i + 1}</span>${n}<i></i></button>`).join('')}</nav><span>Illustrative data / no bank connection</span></footer>
+  <footer class="fp-footer"><nav aria-label="FinPulse story chapters">${beatNames.map((n, i) => `<button type="button" data-jump="${i}">${n}<i></i></button>`).join('')}</nav><span>Illustrative data / no bank connection</span></footer>
   <p class="fp-sr" aria-live="polite"></p>
 </div>
 <dialog class="fp-ledger" aria-labelledby="fp-ledger-title" data-lenis-prevent>

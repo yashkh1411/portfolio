@@ -1,11 +1,11 @@
 import Lenis from '../vendor/lenis.mjs';
-import { initHero } from './hero.js?v=17';
-import { initChapterLinks } from './transitions.js?v=14';
+import { initHero } from './hero.js?v=18';
+import { initChapterLinks } from './transitions.js?v=15';
 // Boot: smooth scroll (optional), page UI, then the 3D stage if WebGL and the CDN are available.
-import { initUI } from './ui.js?v=15';
+import { initUI } from './ui.js?v=16';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { initFinPulse } from './chapters/finpulse.js?v=15';
-import { initRoam } from './chapters/roam.js?v=16';
+import { initFinPulse } from './chapters/finpulse.js?v=16';
+import { initRoam } from './chapters/roam.js?v=17';
 
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +35,7 @@ if (webgl && !reduced) {
 let stage = null;
 if (webgl && !reduced && !lowPower) {
   try {
-    const mod = await import('./stage.js?v=14');
+    const mod = await import('./stage.js?v=15');
     stage = await mod.createStage(document.getElementById('stage'), { reduced, getScroll });
   } catch (err) {
     stage = null;
@@ -85,3 +85,21 @@ const climateIO = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-40% 0px -40% 0px' });
 climates.forEach((el) => climateIO.observe(el));
+
+// Visual continuity: scroll changes the photographic depth, not the reading order.
+const photographic = [...document.querySelectorAll('#promptforge,#do,#steadynest-app,#about')];
+if (!reduced) {
+ let scheduled = false;
+ const updateDepth = () => {
+  scheduled=false;
+  for (const element of photographic) {
+   const rect=element.getBoundingClientRect();
+   if (rect.bottom<0 || rect.top>innerHeight) continue;
+   const p=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height)));
+   element.style.setProperty('--scene-depth', String(.98+p*.13));
+   element.style.setProperty('--scene-opacity', String(.16+Math.sin(p*Math.PI)*.12));
+  }
+ };
+ addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(updateDepth)}},{passive:true});
+ addEventListener('resize',updateDepth,{passive:true}); updateDepth();
+}
