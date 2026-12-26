@@ -1,6 +1,6 @@
 // Chapter entry is one perspective move, preserving the object-to-evidence connection.
 export function createChapterEntrance(lenis,reduced){
- const entries={promptforge:['PromptForge','52 to 64','A better prompt, without giving away control.','assets/proof/14-retry-final-composer.png'],do:['DO','Your say.','A plan is only useful when you stay in control.'],finpulse:['FinPulse X','₹4,840','One dataset. Every view in agreement.'],roam:['SteadyNest','A little less lost.','Real Delhi footprints. A day that connects.']};
+ const entries={promptforge:['PromptForge','52 to 64','A better prompt, without giving away control.','assets/proof/14-retry-final-composer.png'],do:['DO','Your say.','A plan is only useful when you stay in control.','assets/img/thumbs/thumb-do@2x.webp'],finpulse:['FinPulse X','₹4,840','One dataset. Every view in agreement.','assets/img/thumbs/thumb-finpulse@2x.webp'],roam:['SteadyNest','A little less lost.','Real Delhi footprints. A day that connects.','assets/img/steadynest-phones.webp']};
  let busy=false;
  function enter(id,rect){
   const target=document.getElementById(id);if(!target||busy)return;
@@ -9,7 +9,7 @@ export function createChapterEntrance(lenis,reduced){
   if(reduced||!entries[id]){jump();focus();return}
   busy=true;lenis?.stop();
   const [name,proof,why,img]=entries[id];const overlay=document.createElement('div');overlay.className='zoom-portal';overlay.setAttribute('aria-hidden','true');
-  const frame=document.createElement('div');frame.className='zoom-portal__frame';const small=document.createElement('small');small.textContent=name;const strong=document.createElement('strong');strong.textContent=proof;const p=document.createElement('p');p.textContent=why;frame.append(small,strong);if(img){const image=new Image();image.src=img;image.alt='';frame.append(image)}frame.append(p);
+  const frame=document.createElement('div');frame.className='zoom-portal__frame';const small=document.createElement('small');small.textContent=name;const strong=document.createElement('strong');strong.textContent=proof;const p=document.createElement('p');p.textContent=why;frame.append(small,strong);if(img){const image=new Image();image.src=img;image.alt='';image.decoding='async';frame.append(image)}frame.append(p);
   const aperture=document.createElement('i');aperture.className='zoom-portal__aperture';
   const left=document.createElement('i');left.className='zoom-portal__leaf zoom-portal__leaf--left';
   const right=document.createElement('i');right.className='zoom-portal__leaf zoom-portal__leaf--right';

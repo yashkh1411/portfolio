@@ -1,8 +1,8 @@
 import Lenis from '../vendor/lenis.mjs';
 import { initHero } from './hero.js?v=18';
-import { initChapterLinks } from './transitions.js?v=15';
+import { initChapterLinks } from './transitions.js?v=16';
 // Boot: smooth scroll (optional), page UI, then the 3D stage if WebGL and the CDN are available.
-import { initUI } from './ui.js?v=16';
+import { initUI } from './ui.js?v=17';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initFinPulse } from './chapters/finpulse.js?v=16';
 import { initRoam } from './chapters/roam.js?v=17';
