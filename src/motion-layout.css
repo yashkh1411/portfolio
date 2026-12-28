@@ -1,0 +1,58 @@
+/* Keep the descriptor attached to the top line, rather than centring it
+   against the taller 3D study. The next heading follows without a second masthead. */
+.intro .intro-grid{align-items:start;padding-top:22px;padding-bottom:20px;min-height:0}
+.intro .intro-copy{padding-top:0;padding-bottom:0}
+.intro .hero-world{min-height:450px;max-height:490px}
+.work-index{padding-top:32px}
+.work-index .section-heading{margin-bottom:28px}
+.intro .hero-world .node,.intro .hero-world.orbit .node,.intro .hero-world .out,.intro .hero-world.orbit .out{opacity:clamp(0,calc(1 - var(--hw-orbit)*1.35),1)}
+.intro .hero-world.orbit .node,.intro .hero-world.orbit .out{pointer-events:none}
+.intro .hero-world .hw-orbit-key{bottom:82px;font-size:10px;gap:22px;letter-spacing:.015em;z-index:4}
+@media(max-width:820px){
+ .intro .intro-grid{padding-top:24px;padding-bottom:10px;gap:0}
+ .intro .intro-copy{padding-top:0}
+ .intro .hero-world{min-height:410px;max-height:none;margin-top:16px;margin-bottom:0}
+ .work-index{padding-top:26px}
+ .work-index .section-heading{gap:12px;margin-bottom:22px}
+}
+@media(max-width:430px){
+ .intro .intro-topline{font-size:8px;letter-spacing:.015em;gap:16px}
+ .intro .intro-topline>span:first-child{max-width:24ch}
+ .intro .intro-copy .eyebrow{font-size:9px;line-height:1.5}
+}
+/* A short side panel is a two-column scene, not a squeezed phone layout. */
+@media(min-width:500px) and (max-width:700px) and (min-aspect-ratio:25/27){
+ .rm-story .rm-chapter-meta{top:87px;font-size:8px}
+ .rm-story .rm-opening{left:24px;top:135px;width:48%}
+ .rm-story .rm-opening h2{font-size:clamp(60px,11vw,78px);line-height:.95}
+ .rm-story .rm-opening>p:not(.rm-eyebrow){font-size:12px;max-width:25ch}
+ .rm-story .rm-opening .rm-eyebrow{font-size:8px;margin-bottom:20px}
+ .rm-story .rm-scroll-note{font-size:7px;margin-top:22px}
+ .rm-story .rm-words{left:24px;top:137px;width:39%;max-width:none}
+ .rm-story .rm-language-stack{min-height:130px}
+ .rm-story .rm-language-stack h3{font-size:38px;line-height:1.04}
+ .rm-story .rm-language-stack .rm-hindi{font-size:31px;line-height:1.4}
+ .rm-story .rm-wave{height:32px;margin:15px 0 12px;gap:3px}
+ .rm-story .rm-translation-meta{gap:9px;font-size:8px;margin-top:10px;flex-wrap:wrap}
+ .rm-story .rm-translation-meta>b{font-size:7px;max-width:none}
+ .rm-story .rm-itinerary{left:24px;top:126px;width:38%;max-width:none;padding:12px;background:var(--legacy-color-625);border-color:var(--legacy-color-626)}
+ .rm-story .rm-itinerary h3{font-size:31px;line-height:1.02;margin:13px 0 17px}
+ .rm-story .rm-itinerary .rm-eyebrow{font-size:7px}
+ .rm-story .rm-itinerary li>button{min-height:42px;grid-template-columns:13px minmax(0,1fr) 27px 9px;gap:4px;padding-block:8px}
+ .rm-story .rm-itinerary li>button>strong{font-size:10px;line-height:1.3}
+ .rm-story .rm-itinerary li>button>span,.rm-story .rm-itinerary li>button>small{font-size:8px}
+ .rm-story .rm-place-detail{display:none}
+ .rm-story .rm-place-pin{padding:7px 9px;min-height:34px;gap:6px}
+ .rm-story .rm-place-pin>b{font-size:10px}.rm-story .rm-place-pin>span{font-size:7px}
+ .rm-story .rm-camera-copy{left:24px;top:145px;width:37%;max-width:none}
+ .rm-story .rm-camera-copy>p{font-size:31px;margin:18px 0}
+ .rm-story .rm-camera-copy>span:last-child{font-size:9px}
+ .rm-story .rm-map-caption{left:45%;right:24px;bottom:92px;font-size:7px;display:block}
+ .rm-story .rm-map-caption>span{display:block;max-width:none;text-align:right}
+ .rm-story .rm-map-caption>span:last-child{max-width:none;margin-top:3px}
+ .rm-story .rm-footer{left:24px;right:24px;bottom:14px}
+ .rm-story .rm-footer nav{gap:12px;width:100%;justify-content:space-between}
+ .rm-story .rm-footer nav>button{font-size:9px;min-height:34px}
+ .rm-story .rm-footer nav>button>span{font-size:7px}
+ .rm-story .rm-footer>a{font-size:7px;line-height:1.5}
+}

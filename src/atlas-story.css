@@ -1,0 +1,56 @@
+/* SteadyNest editorial map composition: copy follows the geographic camera, not the gallery. */
+.trial-rental{
+  background:radial-gradient(ellipse at 50% 55%,#fbf8f1 0%,#f2eee4 74%,#e9e4d8 100%);
+}
+.atlas-story-copy{position:absolute;inset:0;z-index:4;pointer-events:none;color:#292620}
+.atlas-copy{position:absolute;display:grid;gap:clamp(12px,2vh,22px);width:clamp(200px,26vw,430px);top:30%;font-family:var(--f-d);line-height:1.35}
+.atlas-copy p{font:570 clamp(52px,5.7vw,108px)/.91 var(--f-d);letter-spacing:-.062em;margin:0;text-wrap:balance}
+.atlas-copy em{font:400 1.02em/.9 var(--f-s);letter-spacing:-.035em;color:#9f3d24}
+.atlas-copy span{max-width:27ch;color:#443c31;font-size:clamp(14px,1.3vw,22px);line-height:1.45}
+.atlas-copy-intro{left:clamp(30px,5vw,100px);opacity:var(--atlas-intro-o,0);transform:translateY(calc(24px * (1 - var(--atlas-intro-o,0))))}
+.atlas-copy-detail{right:clamp(30px,5vw,100px);width:clamp(195px,22vw,360px);opacity:var(--atlas-detail-o,0);transform:translateY(calc(24px * (1 - var(--atlas-detail-o,0))))}
+.atlas-real-fallback{mask-image:linear-gradient(90deg,transparent 0%,black 11%,black 89%,transparent 100%),linear-gradient(0deg,transparent 0%,black 10%,black 90%,transparent 100%);mask-composite:intersect}
+.steady-atlas[data-ready="true"] canvas{filter:drop-shadow(0 22px 28px rgba(68,57,38,.13))}
+.atlas-credit{z-index:6;right:3vw;top:auto;bottom:calc(2.5vh + 6vh * var(--gallery-o,0));font-size:12px;background:rgba(255,253,248,.94);color:#443b31;line-height:1.4;padding:6px 10px;border-radius:4px}
+@media(min-width:821px) and (prefers-reduced-motion:no-preference){
+ .steady-atlas{inset:8% 1% 1%;transform:none}
+ .trial-rental h2,.trial-rental:has(.steady-atlas[data-ready=false]) h2{font-size:clamp(44px,6.2vw,86px);opacity:var(--gallery-o,0)}
+}
+@media(min-width:821px) and (max-width:1100px) and (prefers-reduced-motion:no-preference){
+ .atlas-copy{top:27%;width:28vw}
+ .atlas-copy p{font-size:clamp(42px,5.3vw,58px)}
+ .atlas-copy span{font-size:14px}
+ .atlas-copy-detail{width:22vw;right:3vw}
+ .atlas-copy-intro{left:4vw}
+ .atlas-credit{font-size:10px;max-width:50%;white-space:normal}
+}
+@media(max-width:820px),(prefers-reduced-motion:reduce){
+ .atlas-story-copy{position:relative;inset:auto;width:auto;margin:0 5vw 8px;z-index:3}
+ .atlas-copy{position:relative;inset:auto;transform:none;width:auto;max-width:none;opacity:1;gap:12px;display:block}
+ .atlas-copy p{font:570 clamp(42px,9vw,74px)/.92 var(--f-d);letter-spacing:-.047em;margin:0 0 12px}
+ .atlas-copy p br{display:none}
+ .atlas-copy span{display:block;max-width:43ch;font-size:clamp(15px,3.8vw,19px);line-height:1.45}
+ .atlas-copy-detail{display:none}
+ .steady-atlas{position:relative;inset:auto;width:100%;height:clamp(238px,64vw,475px);opacity:1;z-index:2}
+ .steady-atlas canvas{display:none}
+ .atlas-real-fallback{opacity:1;z-index:0;object-fit:contain}
+ .atlas-credit{position:relative;inset:auto;white-space:normal;max-width:none;text-align:left;margin:0 5vw 25px;font-size:11px;padding:4px 0;background:none;border-radius:0}
+ .trial-rental h2,.trial-rental:has(.steady-atlas[data-ready=false]) h2{font-size:clamp(42px,11vw,72px);margin-top:0;opacity:1}
+}
+@media(min-width:821px) and (prefers-reduced-motion:no-preference){
+ .atlas-copy-detail{isolation:isolate}
+ .atlas-copy-detail::before{content:"";position:absolute;z-index:-1;inset:-44px -70px -48px -88px;background:radial-gradient(ellipse at 64% 47%,rgba(245,240,230,.98) 12%,rgba(245,240,230,.83) 42%,rgba(245,240,230,.28) 65%,transparent 79%);pointer-events:none}
+ .trial-rental .trial-phone-away{opacity:calc(var(--gallery-o,0) * .97)}
+ .trial-scene[data-atlas-phase=gallery] .atlas-credit{left:3vw;right:auto;bottom:.55vh;max-width:48%;white-space:normal;font-size:11px}
+ .steady-atlas[data-ready=false] .atlas-real-fallback{transform:translateX(calc(12vw * (var(--atlas-intro-o,0) - var(--atlas-detail-o,0)))) scale(1.15)}
+}
+@media(max-width:820px),(prefers-reduced-motion:reduce){
+ .trial-rental{padding-top:92px}
+ .steady-atlas{overflow:hidden;height:clamp(255px,68vw,475px)}
+ .atlas-real-fallback{width:min(160%,1000px);max-width:none;height:auto;left:50%;top:50%;bottom:auto;right:auto;transform:translate(-50%,-61%);mask-image:none}
+}
+/* Feather the atlas edge, never the legal credit or actual phone gallery. */
+@media(min-width:821px) and (prefers-reduced-motion:no-preference){
+ .steady-atlas{inset:5% 0 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 3%,black 9%,black 91%,rgba(0,0,0,.55) 97%,transparent 100%),linear-gradient(180deg,transparent 0%,black 10%,black 88%,transparent 100%);mask-composite:intersect}
+ .atlas-real-fallback{mask-image:none}
+}

@@ -1,10 +1,6 @@
-# secrets never go in this repo
-.env*
-# local tool folders
-.wrangler/
-.vercel/
 node_modules/
-# OS clutter
+dist/
+qa/
+*.log
+.env*
 .DS_Store
-Thumbs.db
-desktop.ini

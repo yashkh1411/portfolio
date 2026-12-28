@@ -1,0 +1,16 @@
+/* One sculptural instrument and a legible selected signal. */
+.intro .hero-world::before{opacity:.10;filter:blur(35px);background:var(--legacy-color-171)}
+.intro .hero-world .sphere-canvas{image-rendering:auto;filter:none;opacity:0;transform:none}
+.intro .hero-world.is-ready .sphere-canvas{opacity:1}
+.intro .hero-world .flow,.intro .hero-world.orbit .flow{opacity:calc(.85 - var(--hw-orbit)*.79);shape-rendering:geometricPrecision}
+.intro .hero-world .flow g:not(.is-hot){opacity:.24}
+.intro .hero-world .flow g.is-hot{opacity:1}
+.intro .hero-world .flow .fl-base{stroke:var(--legacy-color-172);stroke-width:.8;stroke-dasharray:none;vector-effect:non-scaling-stroke;opacity:.35}
+.intro .hero-world .flow .fl-flow{stroke-width:1;stroke-linecap:round;stroke-dasharray:1 24;vector-effect:non-scaling-stroke}
+.intro .hero-world .flow g.is-hot .fl-base{stroke:var(--legacy-color-173);opacity:.55}
+.intro .hero-world .flow g.is-hot .fl-flow{stroke-width:1.25}
+.intro .hero-world .flow circle{r:1.6px}
+.intro .hero-world .flow g.is-hot circle{r:2.1px}
+body .trail{width:100%;height:100vh;contain:strict;filter:none;mix-blend-mode:normal;opacity:1}
+@media(any-pointer:fine){body .trail{display:block}}
+@media(prefers-reduced-motion:reduce){body .trail{display:none}}

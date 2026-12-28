@@ -1,27 +1,40 @@
-# Yash Khairwal — Portfolio
+<p align="center"><img src="public/readme-studio.svg" alt="Yash Khairwal — Making systems feel human" width="100%"></p>
 
-**Live recruiter portfolio: [portfolio-iota-lovat-25.vercel.app](https://portfolio-iota-lovat-25.vercel.app/)**
+# Selected software & AI work
 
-A motion-led, AI-assisted product portfolio. Real project captures are distinguished from simulated and illustrative experiences. PromptForge's 52→64 is the extension's own score on a historical local test; not a model-accuracy claim. SteadyNest uses historical rental app screenshots. DO and FinPulse X are browser simulations or illustrative studies, not live connected services.
+I’m a B.Tech AI & Data Science student exploring applied AI engineering and product development. I use AI-assisted tools to turn ideas into working prototypes, document decisions and inspect outcomes. I’m looking for a **paid internship** where I can deepen my engineering skills and contribute to real products.
 
-## Run locally
+## Evidence, not just concepts
 
-No npm build is needed. From the repository root, run:
+| Project | What to inspect | Status |
+| --- | --- | --- |
+| **PromptForge** | Before/after composer capture and recorded local interaction | Historical local prototype |
+| **SteadyNest** | Real Android prototype captures and local emulator recording | Historical local prototype |
+| **DO** | Interactive intent-to-approval workflow | Concept simulation |
+| **FinPulse X** | Interactive sample data flow and ledger | Concept simulation |
+
+The portfolio is a visual exhibition, not a live deployment of these products. No database, payment, authentication or external AI service runs inside it. The local composer score is a tool-generated score, not a customer metric. No employment or independent coding proficiency is implied.
+
+## Explore the repository
+
+React · TypeScript · Vite · Three.js · GSAP · Lenis
+
+- Scroll-driven architectural opening and a natural-color 3D atlas.
+- Historical product captures, a keyboard-accessible screenshot gallery, and compact/reduced-motion layouts.
+- Desktop atlas rendering is coalesced and uses a cached static shadow map; mobile uses actual recorded map frames.
+- Local preview serves only static build output with a defensive response-header policy.
 
 ```bash
-python -m http.server 8000
+npm ci --ignore-scripts --no-audit --no-fund
+npm run typecheck
+npm run build
+npm run preview
 ```
 
-Open http://localhost:8000/. Do not double-click index.html because browser modules require HTTP. When WebGL is unavailable, the page uses a photographic fallback. Reduced-motion settings disable animation while keeping content usable.
+Preview: `http://127.0.0.1:5244/` (local only). Run `npm test` with Chrome on Windows for local smoke checks. Production hosting requires independent HTTPS/headers and deployment verification.
 
-## Project structure
+## Contact
 
-- `index.html` — accessible recruiter-facing content and project evidence.
-- `css/` — design system, cream/ivory editorial treatment, responsive layout and transitions.
-- `js/` — Three.js water hero, zoom chapter portals, interactive examples and scroll-driven scenes.
-- `assets/` — historical product captures, imagery, fonts and credits.
-- `vendor/` — local browser libraries.
+[GitHub](https://github.com/yashkh1411) · [LinkedIn](https://www.linkedin.com/in/yash-khairwal-80530b276/)
 
-## Verification
-
-Local browser checks on December 26, 2026 passed at 1440×900 desktop and 390×844 mobile, with reduced-motion fallback. Checked scene initialization, chapter zoom including project captures, PromptForge sample comparison, DO plan ready state, no horizontal overflow and no browser JS exceptions or failed local assets. Latest app release functionality and historical test counts are not asserted.
+Map data: [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Photography, fonts and map credits are documented in `public/asset-credits.txt` and `public/fonts/`.

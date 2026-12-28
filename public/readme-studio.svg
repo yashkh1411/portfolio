@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="340" viewBox="0 0 1240 340" role="img" aria-labelledby="title desc">
+<title id="title">Yash Khairwal — making systems feel human</title><desc id="desc">Warm ivory and charcoal portfolio banner with a subtle moving ember route.</desc>
+<defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fffdfa"/><stop offset="1" stop-color="#e9e1d5"/></linearGradient><linearGradient id="ink" x2="0" y2="1"><stop stop-color="#292622"/><stop offset="1" stop-color="#161513"/></linearGradient></defs>
+<rect width="1240" height="340" rx="20" fill="url(#paper)"/><path d="M760 0h480v340H645L805 165Z" fill="url(#ink)"/><path d="M760 0h22L645 340h-22Z" fill="#c66535"/>
+<g fill="#211f1b" font-family="Arial, sans-serif"><text x="65" y="105" font-size="18" font-weight="700" letter-spacing="5">SELECTED WORK</text><text x="62" y="190" font-size="74" font-weight="700">Yash Khairwal.</text><text x="66" y="239" font-size="26">Making systems feel human.</text><text x="66" y="281" font-size="17" fill="#655f55">AI-assisted product development · seeking a paid internship</text></g>
+<g stroke="#544d43" stroke-width="1" fill="none"><path d="M870 45v250M940 45v250M1010 45v250M1080 45v250M1150 45v250"/><path d="M850 70h340M850 135h340M850 200h340M850 265h340"/></g>
+<path d="M855 252C905 210 942 247 991 174S1087 96 1172 82" fill="none" stroke="#db7548" stroke-width="3" stroke-linecap="round"/><circle cx="1172" cy="82" r="6" fill="#f2b78f"/>
+<circle r="5" fill="#fffdfa"><animateMotion path="M855 252C905 210 942 247 991 174S1087 96 1172 82" dur="6s" repeatCount="indefinite"/></circle>
+</svg>

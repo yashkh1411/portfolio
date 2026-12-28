@@ -1,0 +1,44 @@
+/* One authored world. Mode changes transform its camera, materials and orbits. */
+.intro .hero-world{--hw-orbit:0;aspect-ratio:1.02;overflow:visible}
+.intro .hero-world::before{inset:12% 12% 22%;opacity:.18;filter:blur(55px)}
+.intro .hero-world .stage{inset:40px 0 50px}
+.intro .hero-world .sphere-canvas{opacity:0;transition:opacity .65s ease;mix-blend-mode:normal}
+.intro .hero-world.is-ready .sphere-canvas{opacity:1}
+.intro .hero-world .hw-fallback{position:absolute;inset:22% 24% 24%;display:grid;place-items:center;z-index:0;opacity:.2;transition:opacity .5s ease;pointer-events:none}
+.intro .hero-world .hw-fallback img{width:78%;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.intro .hero-world.is-ready .hw-fallback{opacity:0}
+.intro .hero-world.has-fallback .hw-fallback{opacity:1}
+.intro .hero-world.has-fallback .flow{opacity:.2}
+.intro .hero-world .node{opacity:calc(1 - var(--hw-orbit)*1.08);background:var(--legacy-color-614);border-color:var(--legacy-color-615);box-shadow:0 2px 7px var(--legacy-color-616);backdrop-filter:blur(4px);transition:color .2s,background .2s,opacity .12s}
+.intro .hero-world .node:hover{background:var(--legacy-color-617);color:var(--legacy-color-618)}
+.intro .hero-world .node:focus-visible{outline:2px solid var(--legacy-color-619);outline-offset:4px}
+.intro .hero-world .out{opacity:calc(1 - var(--hw-orbit)*1.15);transition:opacity .12s;background:var(--legacy-color-620);box-shadow:0 6px 22px var(--legacy-color-621);border-color:var(--legacy-color-622)}
+.intro .hero-world .flow,.intro .hero-world.orbit .flow{opacity:calc(1 - var(--hw-orbit)*.92);transition:opacity .12s}
+.intro .hero-world.orbit .node,.intro .hero-world.orbit .out{pointer-events:none}
+.intro .hero-world .study-top{font-size:8px;letter-spacing:.035em;color:var(--legacy-color-623)}
+.intro .hero-world .study-bottom{gap:18px}
+.intro .hero-world .study-bottom>span{font-size:9px;letter-spacing:.015em;line-height:1.65;text-transform:none;max-width:26ch}
+.intro .hero-world .study-bottom button{min-height:36px;min-width:58px;font-size:11px;padding:7px 14px}
+.intro .hero-world .hw-orbit-key{position:absolute;bottom:62px;left:12px;right:12px;display:flex;justify-content:center;gap:14px;font:8px/1.4 var(--f-m);text-transform:none;letter-spacing:.025em;color:var(--legacy-color-624);opacity:calc(var(--hw-orbit)*.85);pointer-events:none;transition:opacity .12s}
+@media(max-width:820px){
+ .intro .hero-world{min-height:330px;aspect-ratio:1.08;margin-top:16px;margin-bottom:35px}
+ .intro .hero-world .stage{inset:36px 0 55px}
+ .intro .hero-world .study-top{font-size:7px;left:0;right:0}
+ .intro .hero-world .study-bottom{left:0;right:0}
+ .intro .hero-world .study-bottom>span{font-size:9px;max-width:23ch}
+ .intro .hero-world .study-bottom button{min-height:38px;min-width:55px}
+ .intro .hero-world .hw-orbit-key{font-size:7px;gap:10px;bottom:65px}
+ .intro .hero-world .node-project{font-size:10px;padding:7px 10px}
+ .intro .hero-world .node-stack{font-size:9px}
+ .intro .hero-world .out{bottom:3%;width:53%;padding:9px 10px}
+}
+@media(max-width:420px){
+ .intro .hero-world{min-height:300px;aspect-ratio:1}
+ .intro .hero-world .study-top>span:last-child{max-width:18ch;text-align:right}
+ .intro .hero-world .study-bottom>span{max-width:18ch;font-size:8px}
+ .intro .hero-world .node-project{font-size:9px;padding:7px 8px;gap:5px}
+ .intro .hero-world .node-stack{font-size:8px;padding:6px 7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro .hero-world .sphere-canvas,.intro .hero-world .node,.intro .hero-world .flow,.intro .hero-world .out,.intro .hero-world .hw-fallback{transition:none}
+}

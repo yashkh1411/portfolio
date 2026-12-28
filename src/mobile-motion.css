@@ -1,0 +1,41 @@
+/* Keep desktop and reduced-motion geometry exactly as before. */
+.mobile-atlas-track,.mobile-atlas-stage{display:contents}
+@media(max-width:820px) and (prefers-reduced-motion:no-preference){
+ .trial-scene[data-mobile-motion=true]{--mobile-hero-p:0;--mobile-proof-p:0;--mobile-phone-p:0;--mobile-route-p:0}
+ .trial-scene[data-mobile-motion=true] .trial-rental{overflow:clip}
+ .trial-scene[data-mobile-motion=true] .mobile-atlas-track{display:block;position:relative;min-height:calc(clamp(255px,68vw,475px) + 48px + clamp(240px,42svh,340px));padding:0}
+ .trial-scene[data-mobile-motion=true] .mobile-atlas-stage{display:block;position:sticky;top:84px;z-index:2;background:linear-gradient(180deg,#f3efe5 0%,#f7f3e9 100%);padding:0 0 1px}
+ .trial-scene[data-mobile-motion=true] .steady-atlas{height:clamp(255px,68vw,475px);mask-image:linear-gradient(180deg,transparent 0%,black 6%,black 91%,transparent 100%);mask-repeat:no-repeat;mask-size:100% 100%}
+ .trial-scene[data-mobile-motion=true] .atlas-credit{margin-bottom:0;padding:8px 0 12px;min-height:38px}
+ .trial-scene[data-mobile-motion=true] .opening-mobile-proof{animation:mobile-proof-arrive .72s cubic-bezier(.2,.7,.2,1) both}
+ .trial-scene[data-mobile-motion=true] .opening-mobile-proof img{transform:translateY(calc(-10px * var(--mobile-hero-p))) scale(calc(1 + .025 * var(--mobile-hero-p)));transform-origin:50% 50%;transition:transform .12s linear}
+ .trial-scene[data-mobile-motion=true] .paper-wall-left,.trial-scene[data-mobile-motion=true] .paper-bevel-left{translate:calc(-12px * var(--mobile-hero-p)) 0;transition:translate .12s linear}
+ .trial-scene[data-mobile-motion=true] .paper-wall-right{translate:calc(12px * var(--mobile-hero-p)) 0;transition:translate .12s linear}
+ .trial-scene[data-mobile-motion=true] .trial-proof-image{transform:translateY(calc(15px * (1 - var(--mobile-proof-p)))) scale(calc(.96 + .04 * var(--mobile-proof-p)));opacity:calc(.84 + .16 * var(--mobile-proof-p));transition:transform .12s linear,opacity .12s linear}
+ .trial-scene[data-mobile-motion=true] .trial-phone-focus img{transform:translateY(calc(18px * (1 - var(--mobile-phone-p)))) scale(calc(.96 + .04 * var(--mobile-phone-p)));opacity:calc(.83 + .17 * var(--mobile-phone-p));transform-origin:50% 50%;transition:transform .15s linear,opacity .15s linear}
+ .trial-scene[data-mobile-motion=true] .trial-phone{overflow:hidden}
+ [data-mobile-seen=true]{animation:mobile-evidence-arrive .65s cubic-bezier(.2,.75,.2,1) both}
+ .fp-bar-body[data-mobile-seen=true]{animation:mobile-bar-arrive .65s cubic-bezier(.2,.75,.2,1) both;transform-origin:bottom}
+ @keyframes mobile-proof-arrive{from{opacity:.86;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+ @keyframes mobile-evidence-arrive{from{opacity:.88;translate:0 14px}to{opacity:1;translate:0 0}}
+ @keyframes mobile-bar-arrive{from{scale:1 .65;opacity:.8}to{scale:1 1;opacity:1}}
+}
+/* No scroll interception, animation, or extra atlas runway when reduced motion is enabled. */
+@media(prefers-reduced-motion:reduce){[data-mobile-seen=true]{animation:none!important}}
+
+/* The scroll track is a complete composition, not empty padding below a tiny map. */
+.mobile-atlas-story{display:none}
+@media(max-width:820px) and (prefers-reduced-motion:no-preference){
+ .trial-scene[data-mobile-motion=true] .mobile-atlas-track{min-height:calc(100svh - 84px + clamp(240px,42svh,340px))}
+ .trial-scene[data-mobile-motion=true] .mobile-atlas-stage{height:calc(100svh - 84px);display:flex;flex-direction:column;box-sizing:border-box;background:linear-gradient(165deg,#fbf8f1 0%,#f3eee3 72%,#e9e4d8 100%);padding:0}
+ .trial-scene[data-mobile-motion=true] .steady-atlas{height:clamp(260px,48svh,420px);flex:0 0 auto}
+ .trial-scene[data-mobile-motion=true] .atlas-real-fallback{width:min(180%,1100px);transform:translate(-50%,-58%)}
+ .trial-scene[data-mobile-motion=true] .atlas-credit{flex:0 0 auto;margin-inline:5vw}
+ .trial-scene[data-mobile-motion=true] .mobile-atlas-story{display:grid;align-content:center;gap:12px;flex:1;min-height:0;padding:12px 5vw 24px;color:#292620}
+ .mobile-atlas-story p{font:570 clamp(42px,10vw,66px)/.92 var(--f-d);letter-spacing:-.052em;margin:0;text-wrap:balance}
+ .mobile-atlas-story p em{font:400 1.02em/.95 var(--f-s);color:#9f3d24;letter-spacing:-.036em}
+ .mobile-atlas-story>span{font:450 16px/1.45 var(--f-d);max-width:34ch;color:#524c45}
+ .mobile-atlas-story>i{display:block;width:100%;height:2px;margin-top:8px;background:#d1c8bc;border-radius:2px;overflow:hidden}
+ .mobile-atlas-story>i b{display:block;height:100%;background:#a43318;transform-origin:left;transform:scaleX(var(--mobile-route-p));transition:transform .14s linear}
+}
+@media(max-width:820px) and (prefers-reduced-motion:no-preference){.trial-scene[data-mobile-motion=true] .atlas-story-copy{opacity:var(--mobile-intro-o,1);transition:opacity .12s linear}}
