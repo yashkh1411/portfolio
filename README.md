@@ -23,7 +23,7 @@ React · TypeScript · Vite · Three.js · GSAP · Lenis
 
 - Scroll-driven architectural opening and a natural-color 3D atlas.
 - Historical product captures, a keyboard-accessible screenshot gallery, and compact/reduced-motion layouts.
-- Desktop atlas rendering is coalesced and uses a cached static shadow map; mobile uses actual recorded map frames.
+- Desktop atlas rendering is coalesced and uses a cached static shadow map. Known software rasterizers use genuine 1920 × 1080 captured camera frames, with smaller mobile copies; the opening also reduces expensive compositing effects in software mode.
 - Local preview serves only static build output with a defensive response-header policy.
 
 ```bash

@@ -23,3 +23,4 @@ import "./atlas-story.css";
 import "./design-checklist.css";
 import "./mobile-motion.css";
 createRoot(document.getElementById("root")!).render(<App />);
+import "./final-composition.css";

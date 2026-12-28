@@ -44,7 +44,7 @@ export function mountRoamStage(canvas:HTMLCanvasElement,parent:HTMLElement,optio
   stops.forEach((point,index)=>{
     const group=new THREE.Group();group.position.copy(point);const h=markerHeights[index];
     const pole=new THREE.Mesh(new THREE.CylinderGeometry(.011,.016,h,10),poleMaterial);pole.position.y=h/2;group.add(pole);
-    const head=new THREE.Mesh(new THREE.SphereGeometry(.075,24,16),headMaterial);head.position.y=h;group.add(head);heads.push(head);
+    const head=new THREE.Mesh(new THREE.SphereGeometry(.052,24,16),headMaterial);head.position.y=h;group.add(head);heads.push(head);
     const ring=new THREE.Mesh(new THREE.RingGeometry(.17,.19,64),new THREE.MeshBasicMaterial({color:'#E75D2A',transparent:true,opacity:.75,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.035;group.add(ring);halos.push(ring);
     city.add(group);pins.push(group);
   });
@@ -52,7 +52,7 @@ export function mountRoamStage(canvas:HTMLCanvasElement,parent:HTMLElement,optio
   const routeMaterial=new THREE.MeshStandardMaterial({color:'#E75D2A',metalness:.18,roughness:.52});
   for(let i=0;i<2;i++){
     const a=stops[i].clone(),b=stops[i+1].clone();a.y=b.y=.10;const middle=a.clone().lerp(b,.5);middle.y=i?1.45:1.05;
-    const curve=new THREE.QuadraticBezierCurve3(a,middle,b),geometry=new THREE.TubeGeometry(curve,140,.024,8,false);
+    const curve=new THREE.QuadraticBezierCurve3(a,middle,b),geometry=new THREE.TubeGeometry(curve,140,.018,8,false);
     const mesh=new THREE.Mesh(geometry,routeMaterial);city.add(mesh);
     const bead=new THREE.Mesh(new THREE.SphereGeometry(.045,16,12),new THREE.MeshBasicMaterial({color:'#f0b36e'}));city.add(bead);
     routes.push({curve,mesh,bead,count:geometry.index!.count});
@@ -79,7 +79,7 @@ export function mountRoamStage(canvas:HTMLCanvasElement,parent:HTMLElement,optio
   const requestRender=()=>{if(!raf&&!dead)raf=requestAnimationFrame(()=>{raf=0;render();});};
   const onResize=()=>{
     const r=parent.getBoundingClientRect();width=Math.max(1,r.width);height=Math.max(1,r.height);
-    const pixelBudget=1700000;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35,Math.sqrt(pixelBudget/(width*height))));renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();
+    const pixelBudget=2200000;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5,Math.sqrt(pixelBudget/(width*height))));renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();
     sun.shadow.mapSize.set(1024,1024);renderer.shadowMap.needsUpdate=true;requestRender();
   };
   const resize=new ResizeObserver(onResize);resize.observe(parent);onResize();

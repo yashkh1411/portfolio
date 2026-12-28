@@ -13,3 +13,4 @@ Where height metadata is absent, building heights are schematic. Landmark models
 
 Portrait photographs: supplied by Yash Khairwal, displayed in natural colour.
 Closing portrait: supplied by Yash Khairwal on 4 November 2026, 1122 × 1402 pixels. Original monochrome appearance preserved; resized and encoded as responsive WebP assets without cropping or colour grading.
+Recorded atlas frame sequences: directly rendered from the original local Three.js geographic scene, same OpenStreetMap-derived data and illustrative architecture. Desktop 1920x1080 capture; mobile derived 1280x720. No rental locations are represented.

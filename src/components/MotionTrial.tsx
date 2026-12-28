@@ -53,8 +53,8 @@ export function MotionTrial(){
       staticApplied=false;el.dataset.mobileMotion="false";el.dataset.phase=p<.12?"origin":p<.5?"prompt":"rental";el.dataset.atlasPhase=p<.775?"map":"gallery";el.dataset.carouselReady=String(p>.94);
       if(!rentalLoaded&&p>.36&&r.bottom>0&&r.top<innerHeight){rentalLoaded=true;setRentalReady(true)};
       const q=ease((p-.02)/.20),paper=ease((p-.012)/.11),card=ease((p-.16)/.18),pfOut=ease((p-.45)/.15),hero=1-ease((p-.14)/.11);
-      const rent=ease((p-.46)/.125),route=clamp((p-.48)/.31),fan=ease((p-.75)/.19),phone=ease((p-.74)/.10),gallery=ease((p-.83)/.11),proof=ease((p-.23)/.12)*(1-pfOut);
-      const intro=ease((p-.495)/.035)*(1-ease((p-.575)/.035));const detail=ease((p-.602)/.038)*(1-ease((p-.727)/.055));
+      const rent=ease((p-.46)/.125),route=clamp((p-.48)/.31),fan=ease((p-.70)/.18),phone=ease((p-.70)/.06),gallery=ease((p-.83)/.11),proof=ease((p-.235)/.06)*(1-pfOut);
+      const intro=ease((p-.495)/.035)*(1-ease((p-.575)/.035));const detail=ease((p-.602)/.038)*(1-ease((p-.71)/.04));
       const vars:Record<string,number>={"--atlas-intro-o":intro,"--atlas-detail-o":detail,"--trial-p":p,"--core-q":q,"--paper-q":paper,"--hero-o":hero,"--core-o":1-ease((p-.19)/.15),"--card-q":card,"--card-o":ease((p-.095)/.13)*(1-pfOut),"--pf-title":proof,"--pf-exit":pfOut,"--rent-o":rent,"--route-q":route,"--phone-o":phone,"--fan-q":fan,"--gallery-o":gallery};
       for(const [k,v] of Object.entries(vars))el.style.setProperty(k,String(v));
       el.dispatchEvent(new CustomEvent("atlas-motion",{detail:route}));
@@ -79,7 +79,7 @@ export function MotionTrial(){
       <div className="trial-original"><ProofOpening/></div>
       <div className="trial-prompt" id="prompt-proof">
         <div className="trial-prompt-heading"><h2>PromptForge<span className="hallmark-heading-accent">.</span></h2><p>Weak prompt in. Clearer draft out.</p></div>
-        <div className="trial-proof-card">
+        <div className="trial-proof-card"><div className="trial-card-caption" aria-hidden="true">PromptForge <span>Local test capture</span></div>
           <div className="atelier-backplane" aria-hidden="true"/><div className="trial-proof-image" data-before={before} data-playing={promptFilm}>
             <div className="trial-proof-window">
               <img className="trial-proof-after" width={2000} height={1120} src="/trial/pf-final-2x.jpg" alt="Actual historical local improved prompt composer, score 64" aria-hidden={before||promptFilm}/>

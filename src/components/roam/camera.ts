@@ -8,8 +8,8 @@ const keys:Key[]=[
  {p:.58,position:[4.6,5.8,3.1],target:[1.964,.35,-2.858]},
  {p:.68,position:[-1.8,4.9,3.7],target:[-.896,.2,-2.438]},
  {p:.79,position:[-4.3,5.2,7.3],target:[-.826,.2,3.366]},
- {p:.9,position:[-2.35,2.9,5.65],target:[-.826,.6,3.366]},
- {p:1,position:[-1.55,1.7,4.65],target:[-.826,.88,3.366]},
+ {p:.9,position:[-3.0,4.1,6.8],target:[-.826,.48,3.366]},
+ {p:1,position:[-2.65,3.55,6.35],target:[-.826,.55,3.366]},
 ];
 const same=(a:number[],b:number[])=>a.every((v,i)=>Math.abs(v-b[i])<.0001);
 

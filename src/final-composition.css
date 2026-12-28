@@ -1,0 +1,33 @@
+/* Final composition corrections: a title follows its own proof, never under a different layer. */
+.trial-card-caption{display:none}
+@media(min-width:821px) and (prefers-reduced-motion:no-preference){
+ .trial-card-caption{position:absolute;left:0;bottom:calc(100% + 16px);display:flex;align-items:baseline;gap:12px;color:#fffdfa;background:#201f1b;border-radius:5px;padding:8px 13px;font:600 clamp(18px,1.65vw,27px)/1.15 var(--f-d);opacity:var(--hero-o);white-space:nowrap;pointer-events:none}
+ .trial-card-caption span{font:450 clamp(13px,.88vw,16px)/1.3 var(--f-d);color:#e9e1d5}
+ .paper-wall-left{clip-path:polygon(0 0,100% 0,63% 100%,0 100%)}
+ .paper-wall-left:before,.paper-wall-right:before{filter:none;opacity:.58}
+ .paper-bevel-left{opacity:.55}
+ .aperture-name{font-size:clamp(54px,6.1vw,104px);line-height:.94;letter-spacing:-.052em}
+ .aperture-identity{width:29%;gap:clamp(12px,1.2vw,22px)}
+ .aperture-identity p{line-height:1.2}
+ .reference-nav{backdrop-filter:blur(10px) saturate(1.05)}
+ .trial-proof-card{transform:translate(-50%,-50%) translateX(calc(-47vw * var(--pf-exit))) scale(calc(1 - .28 * var(--pf-exit)))!important}
+ .trial-prompt-heading{top:clamp(82px,10vh,106px);max-width:90vw;transform:translateY(calc(-15px * (1 - var(--pf-title))))}
+ .trial-prompt-heading h2{font-size:clamp(49px,min(6.5vw,9.3svh),100px);line-height:1}
+ .trial-rental .trial-phone-fan{inset:27% 0 16%}
+ .trial-rental .trial-phone-focus{transform:translate(-50%,-50%) translateX(calc(var(--atlas-x,0px)*.58*(1 - var(--fan-q)))) translateY(calc(var(--atlas-y,0px)*.58*(1 - var(--fan-q)))) perspective(1600px) rotateY(calc(-16deg*(1 - var(--fan-q)))) scale(calc(.43 + .61 * var(--fan-q)))}
+ .steady-atlas[data-ready=false] .atlas-real-fallback{transform:translateX(calc(5vw * (var(--atlas-intro-o,0) - var(--atlas-detail-o,0)))) scale(1.02)}
+ .steady-atlas[data-ready=true] canvas{filter:none}
+ .atlas-credit{font-size:12px}
+}
+@media(min-width:821px) and (max-width:1100px) and (prefers-reduced-motion:no-preference){.trial-card-caption{font-size:18px;gap:7px;padding:6px 10px}.trial-card-caption span{font-size:13px}.aperture-name{font-size:clamp(50px,6.3vw,68px)}}
+.studio-profile-panel figure img{background:#ece5d9;object-fit:cover}
+
+.atelier-workspace-light{background:radial-gradient(ellipse at 76% 56%,#eee7d6 0%,rgba(238,231,214,.45) 38%,transparent 72%)}
+.studio-profile-panel figure{box-shadow:0 16px 32px rgba(83,66,43,.17)}
+
+/* Graceful software compositing: same geometry, content and scroll route, fewer expensive layers. */
+html[data-motion-budget=software] .reference-nav{backdrop-filter:none;background:#fbf7ee}
+html[data-motion-budget=software] .paper-wall-left,html[data-motion-budget=software] .paper-wall-right,html[data-motion-budget=software] .opening-architecture,html[data-motion-budget=software] .atelier-route-thread{filter:none}
+html[data-motion-budget=software] .atelier-water-reflection{display:none}
+html[data-motion-budget=software] .steady-atlas[data-ready=false]{mask-image:linear-gradient(90deg,transparent,black 5%,black 95%,transparent)}
+html[data-motion-budget=software] .steady-atlas[data-ready=false] .atlas-real-fallback{transform:none}
