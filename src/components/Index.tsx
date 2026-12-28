@@ -7,7 +7,7 @@ function InternalLink({href,children}:{href:string,children:React.ReactNode}) {
 }
 export function Index(){
  return <section className="work-index recruiter-work" id="work" data-theme="paper" data-nav-id="work" aria-labelledby="work-title">
-   <header className="recruiter-heading"><span className="recruiter-kicker">Three local prototypes</span><h2 id="work-title">Selected work<span className="hallmark-heading-accent">.</span></h2><p>AI-assisted product development, from problem framing through interface iteration and local verification. I'm seeking a paid internship in applied AI or software development.</p><nav className="case-jumps" aria-label="Local prototype chapters"><InternalLink href="#promptforge">PromptForge</InternalLink><InternalLink href="#steadynest">SteadyNest</InternalLink><InternalLink href="#rose">ROSE / FRIDAY</InternalLink></nav></header>
+   <header className="recruiter-heading"><span className="recruiter-kicker">Three local prototypes</span><h2 id="work-title">Selected work<span className="hallmark-heading-accent">.</span></h2><p>AI-assisted product development, from problem framing through interface iteration and local verification. I'm seeking a paid internship in applied AI or software development.</p><nav className="case-jumps" aria-label="Local prototype chapters"><InternalLink href="#promptforge">PromptForge</InternalLink><InternalLink href="#steadynest">SteadyNest</InternalLink><InternalLink href="#rose">ROSE / FRIDAY</InternalLink><a className="cv-download" href="/Yash-Khairwal-Resume-Website.pdf" download>Download CV <span aria-hidden="true">↓</span></a></nav></header>
    <div className="recruiter-cases">
      <article className="recruiter-case" aria-labelledby="pf-case">
        <span className="case-status">Historical local extension</span><h3 id="pf-case">PromptForge<span>.</span></h3><p className="case-summary">Make a weak prompt clearer without sending it for the user.</p>
@@ -23,6 +23,6 @@ export function Index(){
      </article>
    </div>
    <RoseCase/><aside className="recruiter-concepts" aria-label="Additional concept demonstrations"><span className="recruiter-kicker">Concept studies, not deployed products</span><div><InternalLink href="#do">DO · simulated human approval</InternalLink><InternalLink href="#finpulse">FinPulse · sample data flow</InternalLink></div></aside>
-   <div className="recruiter-contact"><p>Want to discuss a project or an internship?</p><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+   <div className="recruiter-contact"><p>Want to discuss a project or an internship?</p><a className="cv-download" href="/Yash-Khairwal-Resume-Website.pdf" download>Download CV <span aria-hidden="true">↓</span></a><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
  </section>;
 }

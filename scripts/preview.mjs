@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { securityHeaders } from "./headers.mjs";
 const root=fs.realpathSync(fileURLToPath(new URL("../dist",import.meta.url)));
-const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".png":"image/png",".svg":"image/svg+xml",".woff2":"font/woff2",".mp4":"video/mp4",".geojson":"application/geo+json",".json":"application/json",".txt":"text/plain; charset=utf-8"};
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".png":"image/png",".svg":"image/svg+xml",".woff2":"font/woff2",".mp4":"video/mp4",".geojson":"application/geo+json",".json":"application/json",".pdf":"application/pdf",".txt":"text/plain; charset=utf-8"};
 const port=Number(process.env.PORT||5244);
 const server=http.createServer((req,res)=>{
   for(const [name,value] of Object.entries(securityHeaders))res.setHeader(name,value);
@@ -20,6 +20,7 @@ const server=http.createServer((req,res)=>{
     if(!file.startsWith(root+path.sep)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end()}
     const stat=fs.statSync(file),type=mime[path.extname(file)];
     const hdr={"Content-Type":type,"Cache-Control":"no-cache","Accept-Ranges":"bytes"};
+    if(name==="Yash-Khairwal-Resume-Website.pdf")hdr["Content-Disposition"]="attachment; filename=Yash-Khairwal-Resume-Website.pdf";
     let start=0,end=stat.size-1,status=200;
     if(req.headers.range&&type==="video/mp4"){
       const m=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range);

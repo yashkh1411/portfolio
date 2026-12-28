@@ -2,7 +2,7 @@
 
 # Selected software & AI work
 
-**[Explore the live portfolio](https://portfolio-iota-lovat-25.vercel.app/)**
+**[Explore the live portfolio](https://portfolio-iota-lovat-25.vercel.app/)** | [Download public CV](https://portfolio-iota-lovat-25.vercel.app/Yash-Khairwal-Resume-Website.pdf)
 
 I’m a B.Tech AI & Data Science student exploring applied AI engineering and product development. I use AI-assisted tools to turn ideas into working prototypes, document decisions and inspect outcomes. I’m looking for a **paid internship** where I can deepen my engineering skills and contribute to real products.
 
