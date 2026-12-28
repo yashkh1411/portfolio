@@ -24,3 +24,5 @@ import "./design-checklist.css";
 import "./mobile-motion.css";
 createRoot(document.getElementById("root")!).render(<App />);
 import "./final-composition.css";
+
+import "./rose-skills.css";

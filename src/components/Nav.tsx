@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from "react";
 import {goto} from "../lib/smooth";
 import {site} from "../lib/content";
-const links=[{id:"work",label:"Work"},{id:"process",label:"Process"},{id:"about",label:"About"},{id:"contact",label:"Contact"}];
+const links=[{id:"work",label:"Work"},{id:"process",label:"Process"},{id:"skills",label:"Skills"},{id:"about",label:"About"},{id:"contact",label:"Contact"}];
 export function Nav(){
  const [active,setActive]=useState("top"),[open,setOpen]=useState(false);
  const header=useRef<HTMLElement>(null),toggle=useRef<HTMLButtonElement>(null),nav=useRef<HTMLElement>(null);

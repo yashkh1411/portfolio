@@ -5,7 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export let lenis: Lenis | null = null;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const allowedIds = new Set(["top", "home", "work", "promptforge", "prompt-proof", "steadynest", "rental-gallery", "do", "finpulse", "fin-chart", "process", "about", "contact"]);
+const allowedIds = new Set(["top", "home", "work", "promptforge", "prompt-proof", "steadynest", "rental-gallery", "do", "finpulse", "fin-chart", "process", "skills", "rose", "about", "contact"]);
 export function safeFragment(fragment: string): string | null {
   if (!fragment.startsWith("#")) return null;
   try {
@@ -42,7 +42,7 @@ export function goto(target: string | number | HTMLElement, offset = 0, immediat
   if (typeof target === "string") {
     const id = safeFragment(target);
     if (!id) return false;
-    direct = ["work","process","about","contact","top","home"].includes(id);
+    direct = ["work","process","skills","rose","about","contact","top","home"].includes(id);
     const element = document.getElementById(id);
     if (!element) return false;
     if (!immediate) {
@@ -59,7 +59,7 @@ export function goto(target: string | number | HTMLElement, offset = 0, immediat
       else dest = element;
     } else {
       dest = element;
-      focusTarget = element.querySelector<HTMLElement>("h2, h1") || element.querySelector<HTMLElement>("header") || element;
+      focusTarget = element.querySelector<HTMLElement>("h2, h1, h3") || element.querySelector<HTMLElement>("header") || element;
       if (offset === 0 && id !== "work") offset = -82;
     }
   } else dest = target;

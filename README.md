@@ -12,6 +12,7 @@ I’m a B.Tech AI & Data Science student exploring applied AI engineering and pr
 | --- | --- | --- |
 | **PromptForge** | Before/after composer capture and recorded local interaction | Historical local prototype |
 | **SteadyNest** | Real Android prototype captures and local emulator recording | Historical local prototype |
+| **ROSE / FRIDAY** | Recorded desktop and bridge test outcomes; illustrated architecture | Active local prototype |
 | **DO** | Interactive intent-to-approval workflow | Concept simulation |
 | **FinPulse X** | Interactive sample data flow and ledger | Concept simulation |
 
